@@ -59,4 +59,18 @@ flowchart TB
     Administration --- Users
     N1_Authorizer --- N2_Authorizer
     N2_Authorizer --- Applicant
+    Accounts_Payable --- N1_Authorizer
 ```
+
+This does mean that the system is limited to expressing a 5-level hierarchy.
+Specifically related to the Adimistrator, Accounts Payable, N1 Authorizer,
+N2 Authorizer and Applicant roles. Considering that the Administrator has
+control over the entirety of the system, but cannot interface with it as an
+applicant or as an authorizer. The Accounts Payable role is in charge of
+validating the entirety of the expenses validations directly with the
+applicant, regardless of the applicant's role; hence it's placed above all
+of the applicant-like roles.
+
+The Travel Agent role should not be conceived as being _above_ any specific
+role, and be regarded more as an adjacent support role in charge of booking
+the hotels and flights required for the travel request applications.
