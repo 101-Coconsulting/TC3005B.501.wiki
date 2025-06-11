@@ -1,10 +1,5 @@
 # Pre-Trip Flow
 
-**Cancellation.** Another thing that is shared between all different application
-authors, is that the cancellation policy is identical. And basically can be
-summed up as: _Any travel request application can be cancelled while it's still
-part of the Pre-Trip Flow_.
-
 #### Applicant Application
 
 This is the most common use-case for the project. Where a person with the role
