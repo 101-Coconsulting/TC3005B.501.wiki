@@ -5,7 +5,7 @@ throughout the workflow. There are a total of 10 statuses that an application
 can have:
 
  1. **Draft** An application that is a work in progress and not yet ready for
-    review or for review or quote but is saved in the database.
+    review or quote but is saved in the database.
 
  2. **First_Revision** A finished application is currently under review by an N2
     Authorizer. It is deemed the first revision of the travel request
@@ -18,7 +18,7 @@ can have:
  4. **Trip_Quote** An application is currently being quoted by an Accounts
     Payable role user to determine the budget available for the trip.
 
- 5. **Travel_Agenci_Attention** An application that requires a hotel or flight
+ 5. **Travel_Agency_Attention** An application that requires a hotel or flight
     reservation is being attended by a Travel Agent role user for booking.
 
  6. **Trip_Expenses_Verification** An application is ready for the author to
@@ -121,7 +121,7 @@ stateDiagram
   n1_reviews_application --> Rejected:Rejects
   Travel_Agency_Attention --> applicant_cancels_application
   Trip_Quote --> applicant_cancels_application
-  applicant_cancels_application --> Canceled:Applicant cancels own application
+  applicant_cancels_application --> Cancelled:Applicant cancels own application
   Trip_Quote --> trip_quoted:Trip Quoted
   trip_quoted --> Travel_Agency_Attention:Hotel or flight needed
   trip_quoted --> Trip_Expenses_Verification:No hotel or flight needed
@@ -130,7 +130,7 @@ stateDiagram
   Voucher_Verification --> accounts_payable_reviews:Accounts Payable reviews expense vouchers
   accounts_payable_reviews --> Trip_Expenses_Verification:Rejected
   accounts_payable_reviews --> Finalized:Approved
-  Canceled --> [*]
+  Cancelled --> [*]
   Rejected --> [*]
   Finalized --> [*]
 ```
@@ -161,7 +161,7 @@ stateDiagram
   n1_reviews_application --> Rejected:Rejects
   Travel_Agency_Attention --> n2_cancels_application
   Trip_Quote --> n2_cancels_application
-  n2_cancels_application --> Canceled:N2 cancels own application
+  n2_cancels_application --> Cancelled:N2 cancels own application
   Trip_Quote --> trip_quoted:Trip Quoted
   trip_quoted --> Travel_Agency_Attention:Hotel or flight needed
   trip_quoted --> Trip_Expenses_Verification:No hotel or flight needed
@@ -170,7 +170,7 @@ stateDiagram
   Voucher_Verification --> accounts_payable_reviews:Accounts Payable reviews expense vouchers
   accounts_payable_reviews --> Trip_Expenses_Verification:Rejected
   accounts_payable_reviews --> Finalized:Approved
-  Canceled --> [*]
+  Cancelled --> [*]
   Rejected --> [*]
   Finalized --> [*]
 ```
@@ -196,7 +196,7 @@ stateDiagram
   n1_creates_application --> Trip_Quote:Finished
   Travel_Agency_Attention --> n1_cancels_application
   Trip_Quote --> n1_cancels_application
-  n1_cancels_application --> Canceled:N1 cancels own application
+  n1_cancels_application --> Cancelled:N1 cancels own application
   Trip_Quote --> trip_quoted:Trip Quoted
   trip_quoted --> Travel_Agency_Attention:Hotel or flight needed
   trip_quoted --> Trip_Expenses_Verification:No hotel or flight needed
@@ -205,6 +205,6 @@ stateDiagram
   Voucher_Verification --> accounts_payable_reviews:Accounts Payable reviews expense vouchers
   accounts_payable_reviews --> Trip_Expenses_Verification:Rejected
   accounts_payable_reviews --> Finalized:Approved
-  Canceled --> [*]
+  Cancelled --> [*]
   Finalized --> [*]
 ```
