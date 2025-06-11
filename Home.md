@@ -29,16 +29,16 @@ application. The following diagram shows the basic logic of the system's
 workflow:
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph pre_trip_flow["Pre-Trip Flow"]
-        direction LR
+        direction TB
             Application_Created["Application is Created"]
             Application_Reviewed["Application is reviewed<br>(as needed)"]
             Application_Quoted["Application is<br>quoted for budget"]
             Application_Reserved["Application reservations are made (as needed)"]
     end
     subgraph post_trip_flow["Post-Trip Flow"]
-        direction LR
+        direction TB
             Application_Expenses["Application expenses<br>are uploaded"]
             Application_Validated["Application expenses<br>are validated"]
     end
@@ -46,6 +46,8 @@ flowchart LR
     Application_Reviewed --> Application_Quoted
     Application_Quoted --> Application_Reserved
     Application_Expenses --> Application_Validated
+    Start(["Start"]) --> pre_trip_flow
     pre_trip_flow --> trip("Applicant Goes on Trip")
     trip --> post_trip_flow
+    post_trip_flow --> Finish(["Finish"])
 ```
