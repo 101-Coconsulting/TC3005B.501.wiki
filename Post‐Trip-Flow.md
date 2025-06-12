@@ -22,6 +22,17 @@ flowchart TB
     Application_Expenses --> Application_Validated
 ```
 
+## On expense validation ping pong
+
+A peculiarity of the Post-Trip Flow is that this is the only part in the whole
+workflow where there exisists a _ping pong_ between the Accounts Payable role
+user and the applicant. Since the validation of the expense vouchers must be
+resolved before an application is considered as finished.
+
+Each expense voucher is validated individually, and until they are all accepted,
+the Post-Trip Flow is not finished, and the rejected vouchers are returned to
+the applicant for them to correct any mistakes.
+
 ## Applicant Application
 
 The following diagram simply illustrates the flow between the different actors
