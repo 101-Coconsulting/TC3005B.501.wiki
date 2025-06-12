@@ -27,6 +27,14 @@ flowchart TB
     Application_Quoted --> Application_Reserved
 ```
 
+## On authorizations
+
+Whenever an application requires review and authorization by either an N2
+Authorizer or an N1 Authorizer, if the application is rejected, it is
+considered finished, and in case a user still requires to go on the same trip,
+a brand new travel request application must be created, including the
+corrections required for the new application to be accepted this time around.
+
 ## Applicant Application
 
 This is the most common use-case for the project. Where a person with the role
