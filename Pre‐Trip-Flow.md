@@ -30,12 +30,11 @@ flowchart TB
 #### Applicant Application
 
 This is the most common use-case for the project. Where a person with the role
-of applicant can generate a travel request application. This is basically all
-they can do. Generate their travel request applications, and validate their
-expenses once their trip has begun.
+of Applicant can generate a travel request application. This is basically all
+they can do. Generate their travel request applications.
 
 The following diagram simply illustrates the flow between the different actors
-involved in the approval of a travel request application by an applicant:
+involved in the approval of a travel request application by an Applicant:
 
 ```mermaid
 ---
@@ -156,9 +155,7 @@ sequenceDiagram
 
 N1 Authorizers are meant to be the most important role when it comes to
 athorizing a travel request application, hence they will require no review
-process for authorizing the travel request applications they create. But
-they are still subject to the review of their travel expense validations by
-an Accounts Payable role.
+process for authorizing the travel request applications they create.
 
 The following diagram simply illustrates the flow between the different actors
 involved in the approval of a travel request application by an N1 Authorizer:
