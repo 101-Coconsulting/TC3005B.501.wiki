@@ -11,37 +11,61 @@ The following diagram simply illustrates the flow between the different actors
 involved in the approval of a travel request application by an applicant:
 
 ```mermaid
+---
+config:
+  theme: dark
+  look: classic
+---
 sequenceDiagram
     autonumber
-    actor Applicant
-    actor N2 Authorizer
-    actor N1 Authorizer
-    actor Accounts Payable
-    actor Travel Agent
-
-    alt Draft Application
-        Applicant ->> Applicant: Saves Draft Application
-    else Finished Application
-        Applicant ->> N2 Authorizer: Submits Finished Application
-        alt Rejected
-            N2 Authorizer ->> Applicant: Rejects First Review
-            Note over N2 Authorizer, Applicant: Pre-Trip Flow Finished.
-        else Approved
-            N2 Authorizer ->> N1 Authorizer: Approves First Review
-            alt Rejected
-                N1 Authorizer ->> Applicant: Rejects Second Review
-                Note over N1 Authorizer, Applicant: Pre-Trip Flow Finished
-            else Approved
-                N1 Authorizer ->> Accounts Payable: Approves Second Review
-                alt Requires No Hotel or Flight
-                    Accounts Payable ->> Applicant: Attends Request
-                else Requires Hotel or Flight
-                    Accounts Payable ->> Travel Agent: Attends Request
-                    Travel Agent ->> Applicant: Attends Request
-                    Note over Travel Agent, Applicant: Pre-Trip Flow Finished.
-                end
-            end
+    box rgb(50, 50, 50) Applicant
+        actor Applicant
+    end
+    box rgb(50, 50, 50) Authorizers
+        actor N2 Authorizer
+        actor N1 Authorizer
+    end
+    box rgb(50, 50, 50) Support
+        actor Accounts Payable
+        actor Travel Agent
+    end
+    opt Draft Application
+        loop As Needed
+            Applicant ->> Applicant: Saves Draft Application
+            activate Applicant
         end
+    end
+    Applicant ->> N2 Authorizer: Submits Finished Application
+    activate N2 Authorizer
+    rect darkred
+        break Rejected
+            N2 Authorizer -->> Applicant: Rejects First Review
+        end
+    end
+    rect darkgreen
+    N2 Authorizer ->> N1 Authorizer: Approves First Review
+    activate N1 Authorizer
+    deactivate N2 Authorizer
+    end
+    rect darkred
+        break Rejected
+            N1 Authorizer -->> Applicant: Rejects Second Review
+        end
+    end
+    rect darkgreen
+        N1 Authorizer ->> Accounts Payable: Approves Second Review
+        activate Accounts Payable
+        deactivate N1 Authorizer
+    end
+    alt Requires No Hotel or Flight
+        Accounts Payable ->> Applicant: Attends Request
+    else Requires Hotel or Flight
+        Accounts Payable ->> Travel Agent: Attends Request
+        activate Travel Agent
+        deactivate Accounts Payable
+        Travel Agent ->> Applicant: Attends Request
+        deactivate Travel Agent
+        deactivate Applicant
     end
 ```
 
@@ -54,30 +78,50 @@ The following diagram simply illustrates the flow between the different actors
 involved in the approval of a travel request application by an N2 Authorizer:
 
 ```mermaid
+---
+config:
+  theme: dark
+  look: classic
+---
 sequenceDiagram
     autonumber
-    actor N2 Authorizer
-    actor N1 Authorizer
-    actor Accounts Payable
-    actor Travel Agent
-
-    alt Draft Application
-        N2 Authorizer ->> N2 Authorizer: Saves Draft Application
-    else Finished Application
-        N2 Authorizer ->> N1 Authorizer: Submits Finished Application
-        alt Rejected
-            N1 Authorizer ->> N2 Authorizer: Rejects Second Review
-            Note over N1 Authorizer, N2 Authorizer: Pre-Trip Flow Finished.
-        else Approved
-            N1 Authorizer ->> Accounts Payable: Approves Second Review
-            alt Requires No Hotel or Flight
-                Accounts Payable ->> N2 Authorizer: Attends Request
-            else Requires Hotel or Flight
-                Accounts Payable ->> Travel Agent: Attends Request
-                Travel Agent ->> N2 Authorizer: Attends Request
-                Note over N2 Authorizer, Travel Agent: Pre-Trip Flow Finished.
-            end
+    box rgb(50, 50, 50) Applicant
+        actor N2 Authorizer
+    end
+    box rgb(50, 50, 50) Authorizers
+        actor N1 Authorizer
+    end
+    box rgb(50, 50, 50) Support
+        actor Accounts Payable
+        actor Travel Agent
+    end
+    opt Draft Application
+        loop As Needed
+            N2 Authorizer ->> N2 Authorizer: Saves Draft Application
+            activate N2 Authorizer
         end
+    end
+    N2 Authorizer ->> N1 Authorizer: Submits Finished Application
+    activate N1 Authorizer
+    rect darkred
+        break Rejected
+            N1 Authorizer -->> N2 Authorizer: Rejects Second Review
+        end
+    end
+    rect darkgreen
+        N1 Authorizer ->> Accounts Payable: Approves Second Review
+        activate Accounts Payable
+        deactivate N1 Authorizer
+    end
+    alt Requires No Hotel or Flight
+        Accounts Payable ->> N2 Authorizer: Attends Request
+    else Requires Hotel or Flight
+        Accounts Payable ->> Travel Agent: Attends Request
+        activate Travel Agent
+        deactivate Accounts Payable
+        Travel Agent ->> N2 Authorizer: Attends Request
+        deactivate Travel Agent
+        deactivate N2 Authorizer
     end
 ```
 
@@ -93,22 +137,36 @@ The following diagram simply illustrates the flow between the different actors
 involved in the approval of a travel request application by an N1 Authorizer:
 
 ```mermaid
+---
+config:
+  theme: dark
+  look: classic
+---
 sequenceDiagram
     autonumber
-    actor N1 Authorizer
-    actor Accounts Payable
-    actor Travel Agent
-
-    alt Draft Application
-        N1 Authorizer ->> N1 Authorizer: Saves Draft Application
-    else Finished Application
-        N1 Authorizer ->> Accounts Payable: Submits Finished Application
-        alt Requires No Hotel or Flight
-            Accounts Payable ->> N1 Authorizer: Attends Request
-        else Requires Hotel or Flight
-            Accounts Payable ->> Travel Agent: Attends Request
-            Travel Agent ->> N1 Authorizer: Attends Request
-            Note over N1 Authorizer, Travel Agent: Pre-Trip Flow Finished.
+    box rgb(50, 50, 50) Applicant
+        actor N1 Authorizer
+    end
+    box rgb(50, 50, 50) Support
+        actor Accounts Payable
+        actor Travel Agent
+    end
+    opt Draft Application
+        loop As Needed
+            N1 Authorizer ->> N1 Authorizer: Saves Draft Application
+            activate N1 Authorizer
         end
+    end
+    N1 Authorizer ->> Accounts Payable: Submits Finished Application
+    activate Accounts Payable
+    alt Requires No Hotel or Flight
+        Accounts Payable ->> N1 Authorizer: Attends Request
+    else Requires Hotel or Flight
+        Accounts Payable ->> Travel Agent: Attends Request
+        activate Travel Agent
+        deactivate Accounts Payable
+        Travel Agent ->> N1 Authorizer: Attends Request
+        deactivate Travel Agent
+        deactivate N1 Authorizer
     end
 ```
