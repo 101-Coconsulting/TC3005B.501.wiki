@@ -42,17 +42,23 @@ applicant:
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Applicant
-    actor Accounts Payable
-    
+    box rgb(50, 50, 50) Applicant
+        actor Applicant
+    end
+    box rgb(50, 50, 50) Validator
+        actor Accounts Payable
+    end
 
     loop While Rejected
         Applicant ->> Accounts Payable: Upload expenses
         alt Rejected
-            Accounts Payable ->> Applicant: Expenses Rejected
+            rect darkred
+                Accounts Payable ->> Applicant: Expenses Rejected
+            end
         else Accepted
-            Accounts Payable ->> Applicant: Expenses accepted
-            Note over Accounts Payable, Applicant: Post-Trip Flow Finished.
+            rect darkgreen
+                Accounts Payable ->> Applicant: Expenses accepted
+            end
         end
     end
 ```
@@ -66,17 +72,23 @@ N2 Authorizer:
 ```mermaid
 sequenceDiagram
     autonumber
-    actor N2 Authorizer
-    actor Accounts Payable
-    
+    box rgb(50, 50, 50) Applicant
+        actor N2 Authorizer
+    end
+    box rgb(50, 50, 50) Validator
+        actor Accounts Payable
+    end
 
     loop While Rejected
         N2 Authorizer ->> Accounts Payable: Upload expenses
         alt Rejected
-            Accounts Payable ->> N2 Authorizer: Expenses Rejected
+            rect darkred
+                Accounts Payable ->> N2 Authorizer: Expenses Rejected
+            end
         else Accepted
-            Accounts Payable ->> N2 Authorizer: Expenses accepted
-            Note over N2 Authorizer, Accounts Payable: Post-Trip Flow Finished.
+            rect darkgreen
+                Accounts Payable ->> N2 Authorizer: Expenses accepted
+            end
         end
     end
 ```
@@ -90,17 +102,23 @@ N1 Authorizer:
 ```mermaid
 sequenceDiagram
     autonumber
-    actor N1 Authorizer
-    actor Accounts Payable
-    
+    box rgb(50, 50, 50) Applicant
+        actor N1 Authorizer
+    end
+    box rgb(50, 50, 50) Validator
+        actor Accounts Payable
+    end
 
     loop While Rejected
         N1 Authorizer ->> Accounts Payable: Upload expenses
         alt Rejected
-            Accounts Payable ->> N1 Authorizer: Expenses Rejected
+            rect darkred
+                Accounts Payable ->> N1 Authorizer: Expenses Rejected
+            end
         else Accepted
-            Accounts Payable ->> N1 Authorizer: Expenses accepted
-            Note over N1 Authorizer, Accounts Payable: Post-Trip Flow Finished.
+            rect darkgreen
+                Accounts Payable ->> N1 Authorizer: Expenses accepted
+            end
         end
     end
 ```
