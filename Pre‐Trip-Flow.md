@@ -1,5 +1,32 @@
 # Pre-Trip Flow
 
+The whole objective of the Pre-Trip Flow is for an application to be properly
+created by the would-be applicant, which can be either an Applicant, an N2
+Authorizer, or an N1 Authorizer. All of the aforementioned roles can create
+an application and their requirements for the pre-trip flow to be completed
+varies, since they entail different levels of inherent approval.
+
+After an application is properly created by the would-be applicant, all of the
+required reviews must be approved, then the trip must be quoted by an Accounts
+Payable role user, and then have the required flights and hotels booked by a
+Travel Agent role user, if needed.
+
+The following diagram is an extract of the flowchart found in the
+[home wiki page](https://github.com/101-Coconsulting/TC3005B.501/wiki)
+to visually explain the core of the Pre-Trip Flow.
+
+```mermaid
+flowchart TB
+    Application_Created["Application is Created"]
+    Application_Reviewed["Application is reviewed<br>(as needed)"]
+    Application_Quoted["Application is<br>quoted for budget"]
+    Application_Reserved["Application reservations are made (as needed)"]
+
+    Application_Created --> Application_Reviewed
+    Application_Reviewed --> Application_Quoted
+    Application_Quoted --> Application_Reserved
+```
+
 #### Applicant Application
 
 This is the most common use-case for the project. Where a person with the role
