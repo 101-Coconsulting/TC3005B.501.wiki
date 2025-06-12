@@ -27,7 +27,7 @@ flowchart TB
     Application_Quoted --> Application_Reserved
 ```
 
-#### Applicant Application
+## Applicant Application
 
 This is the most common use-case for the project. Where a person with the role
 of Applicant can generate a travel request application. This is basically all
@@ -95,7 +95,7 @@ sequenceDiagram
     end
 ```
 
-#### N2 Authorizer Application
+## N2 Authorizer Application
 
 N2 Authorizers can also create travel application requests. This is not their
 main intended role, but they do have the ability to do so if desired.
@@ -151,7 +151,7 @@ sequenceDiagram
     end
 ```
 
-#### N1 Authorizer Application
+## N1 Authorizer Application
 
 N1 Authorizers are meant to be the most important role when it comes to
 athorizing a travel request application, hence they will require no review
