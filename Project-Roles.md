@@ -63,7 +63,7 @@ flowchart TB
 ```
 
 This does mean that the system is limited to expressing a 5-level hierarchy.
-Specifically related to the Adimistrator, Accounts Payable, N1 Authorizer,
+Specifically related to the Administrator, Accounts Payable, N1 Authorizer,
 N2 Authorizer and Applicant roles. Considering that the Administrator has
 control over the entirety of the system, but cannot interface with it as an
 applicant or as an authorizer. The Accounts Payable role is in charge of
